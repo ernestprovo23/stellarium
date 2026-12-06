@@ -1,0 +1,27 @@
+core.setTimeRate(0);
+core.setObserverLocation(-0.1255556, 51.5083333, 0, 0, "Saturn test", "Saturn");
+core.setDate("2021-09-23T20:33:08", "utc");
+core.setGuiVisible(false);
+LandscapeMgr.setFlagAtmosphere(false);
+LandscapeMgr.setFlagLandscape(false);
+LandscapeMgr.setFlagFog(false);
+LandscapeMgr.setFlagCardinalPoints(true);
+core.wait(0.5);
+
+function capture(name, projection, altitude, azimuth, fov) {
+    core.setProjectionMode("Projection" + projection);
+    core.moveToAltAzi(altitude + "d", azimuth + "d", 0);
+    StelMovementMgr.zoomTo(fov, 0);
+    core.wait(0.7);
+    core.debug(name + " projection=" + core.getProjectionMode() + " observer=" + JSON.stringify(core.getObserverLocationInfo()) + " date=" + core.getDate("utc"));
+    core.screenshot(name, false, "", true, "png");
+    core.wait(0.3);
+}
+
+StarMgr.setFlagStars(false);
+SolarSystem.setFlagLabels(false);
+MilkyWay.setFlagShow(false);
+LandscapeMgr.setFlagCardinalPoints(false);
+capture("hammer-alt0-az285", "Hammer", 0, 285, 98.9);
+capture("perspective-alt0-az285", "Perspective", 0, 285, 98.9);
+core.quitStellarium();
